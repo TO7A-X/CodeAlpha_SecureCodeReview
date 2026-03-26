@@ -1,0 +1,61 @@
+# Security Review Report
+
+## Application Name
+
+Vulnerable Python Login System
+
+---
+
+## Vulnerability 1: SQL Injection
+
+### Description:
+
+The app puts what the user types straight into SQL queries without checking or cleaning it up.
+
+### Impact:
+
+An attacker can bypass authentication and gain unauthorized access.
+
+### Proof of Concept:
+
+Input:
+Username: admin
+Password: ' OR '1'='1
+
+Result:
+Login Successful without correct credentials.
+
+---
+
+## Vulnerability 2: Plain Text Password Storage
+
+### Description:
+
+Passwords are stored in plain text inside the database.
+
+### Impact:
+
+If the database is compromised, all user passwords are exposed.
+
+---
+
+## Vulnerability 3: Lack of Input Validation
+
+### Description:
+
+The application does not validate or sanitize user inputs.
+
+### Impact:
+
+Allows injection attacks and unexpected behavior.
+
+---
+
+## Recommendations:
+
+1. Use parameterized queries (prepared statements)
+2. Hash passwords using bcrypt
+3. Validate and sanitize user input
+4. Implement secure authentication mechanisms
+
+---
